@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX SIM ACADEMY — Entrena como un Profesional</title>
+
+  <!-- ── FONTS ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- ── TAILWIND CSS (utility classes) ── -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ── CUSTOM STYLES ── -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ── APP LOGIC (must load before Alpine so app() is defined) ── -->
+<script src="app.js" defer></script>
+
+  <!-- ── ALPINE.JS (defer — initialises after DOM + app.js are ready) ── -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body x-cloak>
+
+<div class="apex-chatbot">
+
+  <button class="chat-toggle" id="chatToggle">
+    <span class="chat-dot"></span>
+    Chat APEX
+  </button>
+
+  <div class="chat-window" id="chatWindow">
+
+    <div class="chat-header">
+      <div>
+        <strong>Asistente APEX</strong>
+        <span>Online · responde en minutos</span>
+      </div>
+      <button id="chatClose">×</button>
+    </div>
+
+    <div class="chat-body">
+      <div class="chat-message bot">
+        Hola, soy el asistente de APEX. ¿Querés que te ayudemos a elegir tu primera sesión?
+      </div>
+
+      
+
+      <div class="chat-options">
+        <button>Quiero empezar desde cero</button>
+        <button>Quiero mejorar mis tiempos</button>
+        <button>Quiero entrenar con telemetría</button>
+      </div>
+
+      <form class="chat-form">
+        <input type="text" placeholder="Tu nombre">
+        <input type="email" placeholder="Tu email">
+        <button type="submit">Solicitar contacto →</button>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="legal-modal" id="privacyModal">
+  <div class="legal-box">
+    <button class="legal-close">×</button>
+    <h3>Privacidad</h3>
+    <p>
+      APEX Sim Academy utiliza los datos ingresados únicamente para responder consultas,
+      coordinar sesiones y mejorar la experiencia del usuario. No compartimos información
+      personal con terceros.
+    </p>
+  </div>
+</div>
+
+<div class="legal-modal" id="termsModal">
+  <div class="legal-box">
+    <button class="legal-close">×</button>
+    <h3>Términos y condiciones</h3>
+    <p>
+      Las reservas están sujetas a disponibilidad. Los planes, valores y horarios pueden
+      modificarse según la operación de la academia. El uso del simulador implica aceptar
+      las normas de seguridad y convivencia del espacio.
+    </p>
+  </div>
+</div>
+
+<div id="siteLoader" class="site-loader">
+
+  <div class="loader-ripple">
+    <div></div>
+    <div></div>
+  </div>
+
+  <img
+    src="assets/marca.png"
+    alt="APEX"
+    class="loader-logo">
+
+</div>
+
+
+  <div class="cursor-tech-grid"></div>
+
+<button id="backToTop" class="back-to-top">↑</button>
+
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- 1. NAV BAR                                                     -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+
+<nav class="apex-nav">
+  <div class="apex-nav-inner">
+
+
+    <a href="#hero" class="apex-logo">
+      <img src="assets/marca.png" alt="APEX">
+    </a>
+
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+    <div class="apex-nav-links">
+  <a href="#hero">Inicio</a>
+  <a href="#recorrido">Recorrido</a>
+  <a href="#simuladores">Simulador</a>
+  <a href="#academia">Academia</a>
+  <a href="#testimonios">Experiencias</a>
+  <a href="#planes">Planes</a>
+  
+</div>
+
+    <a href="#planes" class="apex-nav-btn">
+      Reservar <span>→</span>
+    </a>
+
+  </div>
+</nav>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- 2. HERO SECTION                                                -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="hero-section">
+
+  <div class="hero-bg"></div>
+
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-copy">
+
+
+      <h1>
+        ENTRENÁ COMO<br>
+        UN <em>PILOTO</em>
+      </h1>
+
+      <p>
+        Convertí cada vuelta en información. Entrená técnica, control y rendimiento con metodología profesional.
+      </p>
+
+      <div class="offer-timer">
+  <div class="offer-dot"></div>
+
+  Oferta de lanzamiento
+
+  <strong id="countdown">
+    03d 12h 44m
+  </strong>
+</div>
+
+      <div class="hero-actions">
+
+        <a href="#planes" class="hero-main-btn">
+          Reservar mi lugar →
+        </a>
+
+        <a href="#simuladores" class="hero-glass-btn">
+          Explorar simulador
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- 3.RECORRIDO.                                                   -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section id="recorrido" class="pilot-roadmap">
+
+  <div class="section-header roadmap-header">
+    <span>Tu camino</span>
+    <h2>CADA PASO CUENTA</h2>
+    <p>
+      Un recorrido progresivo para pasar de tus primeras vueltas a una conducción medida, técnica y competitiva.
+    </p>
+  </div>
+
+  <div class="roadmap-timeline">
+
+    <article class="roadmap-item left">
+      <div class="roadmap-dot"></div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-level">01</span>
+        <h3>Evaluación Inicial</h3>
+        <small>Nivel principiante</small>
+        <p>
+          Detectamos tu punto de partida: postura, control, hábitos de manejo y consistencia.
+        </p>
+
+        <div class="roadmap-tags">
+          <span>Diagnóstico</span>
+          <span>Primera vuelta</span>
+          <span>Objetivos</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="roadmap-item right">
+      <div class="roadmap-dot"></div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-level">02</span>
+        <h3>Técnica de conducción</h3>
+        <small>Nivel intermedio</small>
+        <p>
+          Trabajás frenada, trazada, aceleración progresiva y lectura de curvas.
+        </p>
+
+        <div class="roadmap-tags">
+          <span>Frenada</span>
+          <span>Trazada</span>
+          <span>Control</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="roadmap-item left">
+      <div class="roadmap-dot"></div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-level">03</span>
+        <h3>Telemetría aplicada</h3>
+        <small>Nivel avanzado</small>
+        <p>
+          Convertís cada vuelta en datos para entender dónde ganás o perdés tiempo.
+        </p>
+
+        <div class="roadmap-tags">
+          <span>Datos</span>
+          <span>Sectores</span>
+          <span>Comparación</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="roadmap-item right">
+      <div class="roadmap-dot"></div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-level">04</span>
+        <h3>Competencia</h3>
+        <small>Nivel piloto</small>
+        <p>
+          Aplicás todo en pista: presión, estrategia, consistencia y toma de decisiones.
+        </p>
+
+        <div class="roadmap-tags">
+          <span>Racecraft</span>
+          <span>Estrategia</span>
+          <span>Rendimiento</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- 4. SIMULADOR EXPERIENCIA                                       -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="simuladores" class="sim360-section">
+  <div class="sim360-wrap">
+
+   <div class="section-header sim360-title">
+  <span>Experiencia Apex</span>
+  <h2>TU PUESTO DE CONDUCCIÓN</h2>
+  <p>Conocé cada parte del simulador y cómo se entrena técnica, control y rendimiento.</p>
+</div>
+
+    <div class="sim360-card" id="sim360Drag">
+      <img
+        src="assets/simulador.jpg"
+        class="sim360-img"
+        draggable="false"
+        alt="Simulador APEX"
+      >
+
+      <div class="sim-point" style="top:32%; left:33%;">
+        <button class="sim-hotspot">+</button>
+        <div class="sim-popover">
+          <button class="sim-close">×</button>
+          <h3>Pantalla curva</h3>
+          <p>Campo visual amplio para máxima inmersión y lectura precisa de pista.</p>
+        </div>
+      </div>
+
+      <div class="sim-point" style="top:48%; left:48%;">
+        <button class="sim-hotspot">+</button>
+        <div class="sim-popover">
+          <button class="sim-close">×</button>
+          <h3>Volante Pro</h3>
+          <p>Force feedback preciso para sentir curvas, vibraciones y pérdida de agarre.</p>
+        </div>
+      </div>
+
+      <div class="sim-point" style="top:65%; left:35%;">
+        <button class="sim-hotspot">+</button>
+        <div class="sim-popover">
+          <button class="sim-close">×</button>
+          <h3>Pedales</h3>
+          <p>Frenada y aceleración progresiva para mejorar consistencia vuelta a vuelta.</p>
+        </div>
+      </div>
+
+      <div class="sim-point" style="top:38%; left:68%;">
+        <button class="sim-hotspot">+</button>
+        <div class="sim-popover">
+          <button class="sim-close">×</button>
+          <h3>Butaca</h3>
+          <p>Postura estable y cómoda para sesiones largas de entrenamiento.</p>
+        </div>
+      </div>
+
+      <div class="sim-point" style="top:70%; left:63%;">
+        <button class="sim-hotspot">+</button>
+        <div class="sim-popover">
+          <button class="sim-close">×</button>
+          <h3>Estructura</h3>
+          <p>Base rígida que evita movimientos indeseados y mejora el control.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- 5. ACADEMIA                                            -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section id="academia" class="academy-section">
+
+  <div class="academy-wrap">
+
+    <div class="academy-card academy-visual">
+
+  <div class="academy-carousel">
+    <img src="assets/pilotoaca.png" class="academy-slide active" alt="">
+    <img src="assets/analisisaca.png" class="academy-slide" alt="">
+    <img src="assets/coachaca.png" class="academy-slide" alt="">
+  </div>
+
+  <div class="academy-overlay"></div>
+
+  <div class="academy-text">
+    <span>Nuestra academia</span>
+    <div class="mini-line"></div>
+
+    <h2>FORMAMOS<br>PILOTOS.</h2>
+
+    <div class="big-line"></div>
+
+    <p>
+      NO ENSEÑAMOS A CONDUCIR.<br>
+      <strong>ENSEÑAMOS A ENTENDER LA PISTA.</strong>
+    </p>
+  </div>
+
+  <div class="academy-controls">
+    <button class="academy-prev" type="button">‹</button>
+    <button class="academy-next" type="button">›</button>
+  </div>
+
+  <div class="academy-dots"></div>
+
+</div>
+
+    <div class="academy-card academy-info">
+
+      <span>Entrenamiento profesional</span>
+
+      <p class="academy-intro">
+        No enseñamos únicamente a conducir. Entrenamos técnica, lectura de datos,
+        consistencia y toma de decisiones para que cada vuelta tenga un objetivo.
+      </p>
+
+      <div class="academy-feature">
+        <i class="fa-solid fa-crosshairs"></i>
+        <div>
+          <h3>Práctica inteligente</h3>
+          <p>Sesiones enfocadas en objetivos reales.</p>
+        </div>
+      </div>
+
+      <div class="academy-feature">
+        <i class="fa-solid fa-chart-line"></i>
+        <div>
+          <h3>Telemetría avanzada</h3>
+          <p>Datos precisos para decisiones más rápidas.</p>
+        </div>
+      </div>
+
+      <div class="academy-feature">
+        <i class="fa-solid fa-user"></i>
+        <div>
+          <h3>Coaching personalizado</h3>
+          <p>Acompañamiento de pilotos profesionales.</p>
+        </div>
+      </div>
+
+      <div class="academy-feature">
+        <i class="fa-solid fa-trophy"></i>
+        <div>
+          <h3>Mentalidad competitiva</h3>
+          <p>Disciplina, enfoque y rendimiento constante.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="academy-stats">
+
+    <div class="academy-stat">
+      <i class="fa-solid fa-gauge-high"></i>
+      <strong>+500</strong>
+      <h4>Vueltas analizadas</h4>
+      <p>Datos reales que impulsan tu mejora.</p>
+    </div>
+
+    <div class="academy-stat">
+      <i class="fa-solid fa-users"></i>
+      <strong>+120</strong>
+      <h4>Alumnos entrenados</h4>
+      <p>Pilotos que llevan su nivel al siguiente paso.</p>
+    </div>
+
+    <div class="academy-stat">
+      <i class="fa-solid fa-chart-column"></i>
+      <strong>92%</strong>
+      <h4>Mejoran su consistencia</h4>
+      <p>Resultados medibles, semana a semana.</p>
+    </div>
+
+    <div class="academy-stat">
+      <i class="fa-regular fa-star"></i>
+      <strong>4.8</strong>
+      <h4>Valoración promedio</h4>
+      <p>Experiencias que nos recomiendan.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- 6. CURSOS                                                      -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section id="cursos" class="courses-section courses-interactive">
+
+  <div class="courses-wrap">
+
+    <div class="courses-head courses-head-center">
+      <span>Cursos</span>
+      <h2>
+        CUATRO CIRCUITOS.<br>
+        UN MISMO OBJETIVO.
+      </h2>
+
+      <div class="courses-line"></div>
+
+      <p>
+        Programas pensados para mejorar técnica, consistencia y lectura de datos según tu nivel.
+      </p>
+    </div>
+
+    <div class="courses-grid courses-grid-four">
+
+      <article class="course-card featured" data-course="performance">
+
+        <div class="course-badge">Destacado</div>
+
+        <div class="course-track-svg">
+          <svg viewBox="0 0 300 220">
+            <path d="M42 150 C58 70, 105 54, 142 72 C177 88, 219 35, 252 72 C288 112, 234 166, 184 144 C151 130, 142 190, 92 176 C58 166, 36 188, 42 150Z"/>
+          </svg>
+        </div>
+
+        <div class="course-info">
+          <h3>Performance</h3>
+          <p class="course-circuit">Barcelona-Catalunya</p>
+          <p>Técnica, telemetría, consistencia y mentalidad competitiva.</p>
+
+          <div class="course-meta">
+            <div><span>Nivel</span><strong>Avanzado</strong></div>
+            <div><span>Duración</span><strong>8 semanas</strong></div>
+          </div>
+        </div>
+
+        <a href="detalle.html" class="course-open">→</a>
+      </article>
+
+      <article class="course-card">
+        <div class="course-track-svg">
+          <svg viewBox="0 0 300 220">
+            <path d="M55 165 C88 116, 54 80, 96 50 C136 22, 196 36, 210 78 C224 118, 268 124, 242 160 C214 198, 146 184, 122 152 C98 122, 74 202, 55 165Z"/>
+          </svg>
+        </div>
+
+        <div class="course-info">
+          <h3>Fundamentals</h3>
+          <p class="course-circuit">Spa-Francorchamps</p>
+          <p>Trazadas, frenadas, control y sensibilidad al volante.</p>
+
+          <div class="course-meta">
+            <div><span>Nivel</span><strong>Inicial</strong></div>
+            <div><span>Duración</span><strong>4 semanas</strong></div>
+          </div>
+        </div>
+        <a href="detalle.html" class="course-open">→</a>
+      </article>
+
+      <article class="course-card">
+        <div class="course-track-svg">
+          <svg viewBox="0 0 300 220">
+            <path d="M48 135 C62 70, 124 38, 188 52 C244 65, 270 118, 232 160 C196 202, 112 190, 78 154 C58 134, 44 162, 48 135Z"/>
+          </svg>
+        </div>
+
+        <div class="course-info">
+          <h3>Consistency Lab</h3>
+          <p class="course-circuit">Silverstone</p>
+          <p>Reducí variaciones y repetí vueltas rápidas con precisión.</p>
+
+          <div class="course-meta">
+            <div><span>Nivel</span><strong>Intermedio</strong></div>
+            <div><span>Duración</span><strong>6 semanas</strong></div>
+          </div>
+        </div>
+        <a href="detalle.html" class="course-open">→</a>
+      </article>
+
+      <article class="course-card">
+        <div class="course-track-svg">
+          <svg viewBox="0 0 300 220">
+            <path d="M80 178 C96 102, 106 46, 154 34 C204 22, 254 54, 236 96 C220 134, 174 132, 164 166 C154 202, 72 214, 80 178Z"/>
+          </svg>
+        </div>
+
+        <div class="course-info">
+          <h3>Race Craft</h3>
+          <p class="course-circuit">Monza</p>
+          <p>Estrategia, adelantamientos y decisiones bajo presión.</p>
+
+          <div class="course-meta">
+            <div><span>Nivel</span><strong>Avanzado</strong></div>
+            <div><span>Duración</span><strong>5 semanas</strong></div>
+          </div>
+        </div>
+        <a href="detalle.html" class="course-open">→</a>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- 10. PLANES                                                      -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+<section id="planes" class="pricing-section">
+
+  <div class="section-header pricing-header">
+    <span>Planes APEX</span>
+    <h2>ELEGÍ CÓMO QUERÉS ENTRENAR.</h2>
+    <p>Programas pensados para distintos niveles de manejo, práctica y análisis.</p>
+  </div>
+
+  <div class="pricing-toggle">
+    <button class="pricing-tab active" data-billing="sesion">Por sesión</button>
+    <button class="pricing-tab" data-billing="mensual">Mensual <small>20% off</small></button>
+  </div>
+
+  <div class="pricing-grid">
+
+    <article class="price-card">
+      <div class="price-glow"></div>
+      <h3>BÁSICO</h3>
+      <div class="price"><span data-session="$18.000" data-month="$59.000">$18.000</span><small>/ sesión</small></div>
+      <a href="#contacto" class="price-btn">Reservar</a>
+
+      <ul>
+        <li>✓ Sesión individual de 60 minutos</li>
+        <li>✓ Configuración inicial del puesto</li>
+        <li>✓ Introducción a la conducción</li>
+        <li>✓ Informe de progreso inicial</li>
+      </ul>
+    </article>
+
+    <article class="price-card featured">
+      <div class="price-glow"></div>
+      <div class="plan-badge">
+    <i class="fa-solid fa-users"></i>
+    EL FAVORITO DE NUESTROS ALUMNOS
+</div>
+      <h3>PRO</h3>
+      <div class="price"><span data-session="$32.000" data-month="$99.000">$32.000</span><small>/ sesión</small></div>
+      <a href="#contacto" class="price-btn">Reservar</a>
+
+      <ul>
+        <li>✓ Todo lo incluido en Básico</li>
+        <li>✓ Análisis de telemetría</li>
+        <li>✓ Coaching personalizado</li>
+        <li>✓ Comparación de vueltas</li>
+      </ul>
+    </article>
+
+    <article class="price-card">
+      <div class="price-glow"></div>
+      <h3>ELITE</h3>
+      <div class="price"><span data-session="$48.000" data-month="$149.000">$48.000</span><small>/ sesión</small></div>
+      <a href="#contacto" class="price-btn">Reservar</a>
+
+      <ul>
+        <li>✓ Todo lo incluido en Pro</li>
+        <li>✓ Telemetría avanzada</li>
+        <li>✓ Estrategia para competencia</li>
+        <li>✓ Seguimiento personalizado</li>
+      </ul>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- 7. VIDEO                                                       -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section id="accion" class="action-section">
+
+  <div class="action-media">
+
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto">
+
+    <source src="assets/apexx.mp4" type="video/mp4">
+
+    Tu navegador no soporta videos HTML5.
+
+  </video>
+
+</div>
+
+  <div class="action-copy">
+    <span>Simulador en acción</span>
+    <h2>La pista empieza antes de acelerar.</h2>
+    <p>
+      Entrená referencias visuales, puntos de frenada y control del auto
+      en una experiencia inmersiva pensada para mejorar sesión tras sesión.
+    </p>
+  </div>
+
+</section>
+
+
+
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- 9. TESTIMONIOS                                               -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="h-line"></div>
+
+<section id="testimonios" class="testimonials-section">
+
+  <div class="section-header testimonials-header">
+    <span>Experiencia de alumnos</span>
+   <h2>
+  ENTRENAR CON MÉTODO<br>
+  CAMBIA TODO.
+</h2>
+    <p>Historias breves de pilotos que empezaron a medir, corregir y mejorar cada vuelta.</p>
+  </div>
+
+  <div class="testimonials-marquee">
+    <div class="testimonial-track">
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“La telemetría me mostró dónde perdía tiempo. Cambié mi forma de frenar.”</p>
+        <strong>Martín R.</strong>
+        <span>Assetto Corsa</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Cada sesión tiene objetivo, análisis y corrección. No se siente como venir a jugar.”</p>
+        <strong>Valentina G.</strong>
+        <span>iRacing</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Aprendí a repetir vueltas limpias. La consistencia fue el mayor cambio.”</p>
+        <strong>Tomás L.</strong>
+        <span>F1 / Sim Racing</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Antes manejaba por intuición. Ahora entiendo mis datos y sé qué corregir.”</p>
+        <strong>Lucía M.</strong>
+        <span>Telemetría</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“El coaching me ayudó a ordenar técnica, referencias y puntos de frenada.”</p>
+        <strong>Diego F.</strong>
+        <span>Coaching</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Bajé tiempos porque dejé de improvisar. Entrenar con método cambia todo.”</p>
+        <strong>Camila S.</strong>
+        <span>Performance</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Entendí que ser rápido no es acelerar más. Es decidir mejor cada curva.”</p>
+        <strong>Sofía P.</strong>
+        <span>Competición</span>
+      </article>
+
+      <!-- repetidos para loop continuo -->
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“La telemetría me mostró dónde perdía tiempo. Cambié mi forma de frenar.”</p>
+        <strong>Martín R.</strong>
+        <span>Assetto Corsa</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Cada sesión tiene objetivo, análisis y corrección. No se siente como venir a jugar.”</p>
+        <strong>Valentina G.</strong>
+        <span>iRacing</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Aprendí a repetir vueltas limpias. La consistencia fue el mayor cambio.”</p>
+        <strong>Tomás L.</strong>
+        <span>F1 / Sim Racing</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Antes manejaba por intuición. Ahora entiendo mis datos y sé qué corregir.”</p>
+        <strong>Lucía M.</strong>
+        <span>Telemetría</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“El coaching me ayudó a ordenar técnica, referencias y puntos de frenada.”</p>
+        <strong>Diego F.</strong>
+        <span>Coaching</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Bajé tiempos porque dejé de improvisar. Entrenar con método cambia todo.”</p>
+        <strong>Camila S.</strong>
+        <span>Performance</span>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>“Entendí que ser rápido no es acelerar más. Es decidir mejor cada curva.”</p>
+        <strong>Sofía P.</strong>
+        <span>Competición</span>
+      </article>
+
+    </div>
+  </div>
+
+</section>
+
+  <div class="h-line"></div>
+
+
+
+  <div class="h-line"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- 11. PREGUNTAS Y RESPUESTAS                                     -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="faq" class="faq-section faq-split">
+
+  <div class="faq-left">
+    <span>Preguntas frecuentes</span>
+
+    <h2>
+      ANTES DE<br>
+      SALIR A<br>
+      PISTA.
+    </h2>
+
+    <p>
+      Resolvemos las dudas más comunes antes de tu primera sesión en APEX.
+    </p>
+  </div>
+
+  <div class="faq-list">
+
+    <details class="faq-item">
+      <summary>¿Necesito experiencia previa?<span>+</span></summary>
+      <p>No. Podés empezar desde cero. La primera sesión sirve para evaluar tu nivel y definir objetivos.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Qué incluye una sesión?<span>+</span></summary>
+      <p>Incluye uso del simulador, práctica guiada, correcciones técnicas y seguimiento según el plan elegido.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Trabajan con telemetría?<span>+</span></summary>
+      <p>Sí. Analizamos frenada, aceleración, trazada, consistencia y comparación vuelta a vuelta.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Puedo entrenar para competir?<span>+</span></summary>
+      <p>Sí. Los planes Performance y Elite están pensados para mejorar rendimiento competitivo.</p>
+    </details>
+
+  </div>
+
+</section>
+
+  <div class="h-line"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- 12. FOOTER                                                     -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <footer class="apex-footer" id="contacto">
+
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <img src="assets/marca.png" alt="APEX" class="footer-logo">
+
+      <p>
+        Academia de sim racing orientada a técnica, coaching y telemetría para mejorar cada vuelta con método.
+      </p>
+
+      <div class="footer-socials">
+
+  <a href="https://instagram.com"
+     target="_blank"
+     aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="https://youtube.com"
+     target="_blank"
+     aria-label="YouTube">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+  <a href="https://discord.com"
+     target="_blank"
+     aria-label="Discord">
+    <i class="fa-brands fa-discord"></i>
+  </a>
+
+</div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+
+      <a href="mailto:contacto@apexsim.com">
+        <i class="fa-solid fa-envelope"></i> contacto@apexsim.com
+      </a>
+
+      <a href="tel:+5491144442525">
+        <i class="fa-solid fa-mobile-screen"></i> +54 9 11 0000-0000
+      </a>
+
+      <a href="#">
+        <i class="fa-solid fa-location-dot"></i> Buenos Aires, Argentina
+      </a>
+    </div>
+
+    <div class="footer-col footer-explore">
+  <h4>Explorar</h4>
+
+  <a href="#recorrido">
+    <span>01</span>
+    Recorrido
+  </a>
+
+  <a href="#simuladores">
+    <span>02</span>
+    Simulador
+  </a>
+
+  <a href="#academia">
+    <span>03</span>
+    Academia
+  </a>
+
+  <a href="#planes">
+    <span>04</span>
+    Planes
+  </a>
+
+  <a href="ui.html" class="footer-ui-link">
+  <span><i class="fa-solid fa-layer-group"></i></span>
+  Sistema de Diseño
+</a>
+
+</div>
+
+        <div class="footer-newsletter">
+
+      <div class="footer-card-glow"></div>
+
+      <h4>¿LISTO PARA EMPEZAR?</h4>
+
+      <p>
+        Dejanos tu email y te ayudamos a elegir el entrenamiento ideal según tu experiencia y objetivos.
+      </p>
+
+      <form class="footer-form">
+        <input type="email" placeholder="Ingresá tu email">
+
+        <button type="submit">
+          Quiero que me contacten →
+        </button>
+      </form>
+
+      <div class="footer-response-time">
+        <span class="status-dot"></span>
+        Respuesta habitual en menos de 24 hs
+      </div>
+
+    </div>
+
+  </div> <!-- CIERRA FOOTER-GRID -->
+
+  <div class="footer-bottom">
+    <span>© 2026 APEX Sim Academy. Todos los derechos reservados.</span>
+
+    <div>
+      <button class="legal-link" data-modal="privacyModal">Privacidad</button>
+      <button class="legal-link" data-modal="termsModal">Términos y condiciones</button>
+    </div>
+  </div>
+
+</footer>
+
+<!-- COOKIES -->
+<div id="cookieBanner" class="cookie-banner">
+
+  <div class="cookie-content">
+
+    <div class="cookie-text">
+      <strong>⚡ Experiencia APEX</strong>
+      <p>Utilizamos cookies para optimizar tu navegación.</p>
+    </div>
+
+    <div class="cookie-actions">
+
+      <button id="acceptCookies" class="cookie-primary">
+        Aceptar
+      </button>
+
+      <button id="basicCookies" class="cookie-secondary">
+        Solo necesarias
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="liveToast" class="live-toast">
+  <div class="live-dot"></div>
+  <div>
+    <strong id="toastTitle">Nuevo piloto en pista</strong>
+    <p id="toastText">Martín reservó una sesión de telemetría.</p>
+  </div>
+</div>
+
+</body>
+</html>
